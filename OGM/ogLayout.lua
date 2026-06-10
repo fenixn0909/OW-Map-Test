@@ -13,7 +13,7 @@ M.solve = function(world_)
         end
         for _,_n in ipairs(world_.nodes) do
             if _n.id<_node.id and (_n.type=="level" or _n.type=="fort" or _n.type=="castle") then
-                if math.abs(_n.x-_x)<=1 and math.abs(_n.y-_y)<=1 then
+                if math.abs(_n.x-_x)<=2 and math.abs(_n.y-_y)<=2 then
                     return false
                 end
             end
@@ -38,8 +38,8 @@ M.solve = function(world_)
 
         if world_.grid[_node.y][_node.x]~="land" or not gapOK(_node,_node.x,_node.y) then
             local _placed=false
-            for _dy=-2,2 do
-                for _dx=-2,2 do
+            for _dy=-3,3 do
+                for _dx=-3,3 do
                     local _nx,_ny=_node.x+_dx,_node.y+_dy
                     if _nx>=3 and _nx<=world_.cols-2 and _ny>=3 and _ny<=world_.rows-2
                     and world_.grid[_ny][_nx]=="land" and gapOK(_node,_nx,_ny) then

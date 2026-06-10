@@ -145,7 +145,16 @@ local function walkInDir(_dx,_dy)
     if _target then
         local _gp=gridBFS(_node.x,_node.y,_target.x,_target.y)
         if _gp and #_gp>0 then
-            _gridPath=_gp
+            local _blocked=false
+            for _i=1,#_gp-1 do
+                if not isWalkable(_world.grid[_gp[_i].y][_gp[_i].x]) then
+                    _blocked=true
+                    break
+                end
+            end
+            if not _blocked then
+                _gridPath=_gp
+            end
         end
     end
 
